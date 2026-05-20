@@ -1,0 +1,23 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: portal_db_dev
+    environment:
+      POSTGRES_DB: client_portal
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: portal_redis_dev
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data_dev:
